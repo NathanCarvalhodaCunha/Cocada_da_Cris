@@ -13,12 +13,14 @@
 ## ✅ Features
 
 - [x] Menu with photos, ingredients, flavors and prices
-- [x] Shopping cart with quantities, item removal and running total
-- [x] Order sent to WhatsApp with items, quantities, prices and payment method
+- [x] Flavors chosen one by one, including the mix for party boxes
+- [x] Shopping cart with quantities, item removal and running total, saved on the device for 48 hours
+- [x] Order sent to WhatsApp with items, flavors, quantities, prices, total, payment method and notes
 - [x] Payment method required before checkout
-- [x] Open/closed badge based on opening hours (6 AM to 10 PM), blocking orders when closed
-- [x] Toast notifications with Toastify
-- [x] Responsive layout with Tailwind CSS
+- [x] Open/closed badge based on opening hours (8 AM to 8 PM, every day, São Paulo time)
+- [x] Orders blocked when closed and unlocked at opening time, even with the page already open
+- [x] Responsive layout with Tailwind CSS: the cart slides up on phones and in from the side on larger screens
+- [x] Works with the keyboard and respects the reduced motion setting
 
 ## 🛠 Technologies
 
@@ -56,23 +58,38 @@ npm install
 
 To use Cocada da Cris, follow these steps:
 
-Open `index.html` in your browser. If you change the styles, rebuild the CSS with:
+Open `index.html` in your browser.
+
+What the business changes most often lives in `index.html`, each in a single place:
+
+| To change | Edit in `index.html` |
+| --- | --- |
+| Opening hours | The two `datetime` values in `store-hours`. The badge, the footer and the order lock follow them |
+| A price | The price text, such as `R$ 14,00`. The cart and the order use the same value |
+| A flavor | The `<li>` items in the `flavors` list |
+| A new sweet | Copy an `<article class="product">` block and change its `id`, photo and text |
+
+If you change styles or class names, rebuild the CSS with:
 
 ```bash
-npm run cocada
+npm run css
 ```
 
-This runs the Tailwind CLI in watch mode and writes `CSS/output.css`.
+This writes the minified `CSS/output.css`. To rebuild on every save while you work, run `npm run cocada`, which starts the Tailwind CLI in watch mode.
+
+Every push to `main` is published by Vercel.
 
 ## 📁 Project structure
 
 ```
-├── index.html
+├── index.html            # menu, prices and opening hours
+├── manifest.webmanifest  # name and icons for the home screen
 ├── CSS/
-│   ├── style.css     # Tailwind source
-│   └── output.css    # compiled CSS
-├── JS/script.js      # cart, WhatsApp order and opening hours
-├── Imagens/
+│   ├── style.css         # Tailwind source
+│   └── output.css        # compiled CSS
+├── JS/script.js          # cart, WhatsApp order and opening hours
+├── Imagens/              # original photos
+│   └── site/             # optimized photos used by the page
 └── tailwind.config.js
 ```
 
