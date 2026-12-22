@@ -31,6 +31,7 @@ const MAX_QUANTITY = 99
 const STORAGE_KEY = "cocada-da-cris-carrinho"
 const STORAGE_TIME = 48 * 60 * 60 * 1000 // o carrinho fica salvo por 48 horas
 
+// O endereço curto (wa.me) troca emoji por "�" no caminho; o que está no botão entrega o texto inteiro
 const whatsappUrl = checkoutBtn.href
 const sendLabel = checkoutLabel.textContent
 
@@ -382,7 +383,7 @@ function getOrderMessage(){
 // Fora do horário o botão fica sem link, então o pedido não tem como sair
 function updateOrderLink(isOpen = getStoreStatus().isOpen){
     if(isOpen){
-        checkoutBtn.href = `${whatsappUrl}?text=${encodeURIComponent(getOrderMessage())}`
+        checkoutBtn.href = `${whatsappUrl}&text=${encodeURIComponent(getOrderMessage())}`
         checkoutBtn.removeAttribute("role")
         checkoutBtn.removeAttribute("aria-disabled")
     }else{

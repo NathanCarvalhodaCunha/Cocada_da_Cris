@@ -17,7 +17,9 @@
         -webkit-tap-highlight-color: transparent;
         -webkit-text-size-adjust: 100%;
         scroll-padding-top: 1rem;
+        scroll-padding-bottom: 6.5rem; /* quem usa Tab não perde o botão atrás da barra do carrinho */
         scrollbar-gutter: stable;
+        color-scheme: only light; /* o modo escuro forçado do Android trocaria as cores dos sabores */
     }
 
     /* A página não rola por trás do carrinho aberto */
@@ -172,6 +174,10 @@
         @apply text-tijolo;
     }
 
+    .hero-info .link{
+        @apply no-underline;
+    }
+
     /* 44px de área de toque sem mudar o desenho da lista */
     .hero-info .link, .footer-info .link{
         @apply -my-[.5625rem] py-[.5625rem];
@@ -206,6 +212,10 @@
     @media (hover: hover) and (pointer: fine){
         .link:hover{
             text-decoration-thickness: 2px;
+        }
+
+        .hero-info .link:hover{
+            @apply text-tijolo;
         }
 
         .strip-photo img{
@@ -327,7 +337,7 @@
 
     /* Abaixo de 360px a foto encolhe para o preço e os botões de quantidade caberem na mesma linha */
     .product{
-        --foto: min(6.75rem, 100vw - 15.5rem);
+        --foto: min(6.75rem, 100vw - 15.75rem);
         @apply grid gap-x-3 border-t border-polpa-forte py-4 min-[390px]:gap-x-4 md:py-6 lg:gap-x-6;
         grid-template-areas: "photo name name" "photo text text" "photo price action";
         grid-template-columns: var(--foto) minmax(0, 1fr) auto;
@@ -357,6 +367,24 @@
 
     .product .stepper{
         grid-area: action;
+    }
+
+    /* Celular dobrável ou página ampliada: os botões descem para baixo do preço */
+    @media (max-width: 319.98px){
+        .product{
+            --foto: 5rem;
+            grid-template-areas: "photo name" "photo text" "photo price" "photo action";
+            grid-template-columns: var(--foto) minmax(0, 1fr);
+            grid-template-rows: auto auto auto 1fr;
+        }
+
+        .product .stepper{
+            @apply mt-2 justify-self-start;
+        }
+
+        .flavors li{
+            @apply flex-wrap gap-y-1 py-[.1875rem];
+        }
     }
 
     @media (min-width: 1024px){
@@ -621,6 +649,23 @@
 
     .closed-warn{
         @apply mb-3.5 rounded-2xl bg-polpa px-4 py-3 leading-snug;
+    }
+
+    /* Celular deitado: total e botão lado a lado, para sobrar altura para a lista */
+    @media (max-height: 30rem) and (min-width: 30rem){
+        .cart-bottom{
+            @apply flex items-center gap-5 pt-3;
+            padding-bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+        }
+
+        .cart-total{
+            @apply mb-0 flex-none gap-3;
+        }
+
+        /* O próprio botão já diz quando o envio volta */
+        .closed-warn{
+            @apply hidden;
+        }
     }
 
     .checkout-btn, .plain-btn{
