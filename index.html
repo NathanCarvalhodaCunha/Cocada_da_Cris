@@ -2,215 +2,341 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>Cocada da Cris | Doces de coco artesanais em Atibaia</title>
+    <meta name="description" content="Cocada de fita, bala baiana, quebra queixo, geladão gourmet e caixas para festa em Atibaia. Veja os preços e peça pelo WhatsApp.">
+    <link rel="canonical" href="https://cocadadacris.vercel.app/">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="color-scheme" content="light">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Cocada da Cris - Os melhores doces de coco!">
-    <meta property="og:image" content="https://cocadadacris.vercel.app/Imagens/Logo.png">
-    <meta property="og:description" content="Estamos na feira noturna de Quarta e Sexta!">
+    <meta property="og:url" content="https://cocadadacris.vercel.app/">
+    <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Cocada da Cris">
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="shortcut icon" href="./Imagens/Icone.png" type="image/x-icon">
-    <link rel="stylesheet" href="./CSS/output.css">
-    <title>Cocada da Cris</title>
+    <meta property="og:title" content="Cocada da Cris - Os melhores doces de coco!">
+    <meta property="og:description" content="Veja o cardápio com preços e peça pelo WhatsApp. Estamos na feira noturna de quarta e sexta!">
+    <meta property="og:image" content="https://cocadadacris.vercel.app/Imagens/site/compartilhar.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo da Cocada da Cris ao lado de fotos de cocadas, quebra queixo, balas e geladão">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="Imagens/site/icone-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="Imagens/site/icone-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
+    <link rel="stylesheet" href="CSS/output.css">
+    <script src="JS/script.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#menu">Pular para o cardápio</a>
+
+<!--Ícones-->
+
+    <svg class="hidden" aria-hidden="true">
+        <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
+    </svg>
 
 <!--Header-->
 
-    <header class="w-full h-[420px] bg-zinc-900 bg-home bg-cover bg-center">
-        <div class="w-full h-full flex flex-col justify-center items-center">
-            <img src="Imagens/Logo.png" alt="Logo" class="w-32 h-32 rounded-full shadow-lg hover:scale-110 duration-200">
-            <h1 class="text-4xl mt-4 mb-2 font-bold text-white">Cocada da Cris</h1>
-            <span class="text-white font-medium">Rua Teresa Nogueira Barbosa N° 134, Atibaia - SP</span>
-            <div class="bg-green-600 px-4 py-1 rounded-lg mt-5" id="date-span">
-                <span class="text-white font-medium">Seg á Dom - 6:00 às 22:00</span>
-            </div>
-        </div>
+    <header class="wrap flex items-center justify-between gap-2 py-3 md:py-5">
+        <img src="Imagens/site/logo.webp" alt="Cocada da Cris" width="480" height="190" class="h-10 w-auto min-[360px]:h-12 md:h-16">
+        <p class="store-status" id="store-status" hidden></p>
     </header>
 
 <!--Fim Header-->
 
-    <h2 class="text-2xl md:text-3xl font-bold text-center mt-9 mb-6">Conheça nosso cardápio!</h2>
+    <main>
 
-<!--Menu Items-->
+<!--Abertura-->
 
-    <div id="menu">
-        <main class="grid grid-cols-1 gap-7 md:gap-10 mx-auto max-w-7xl px-2 mb-16 md:grid-cols-2">
-            <div class="flex gap-2">
-                <img src="Imagens/Cocadas.jpg" alt="Cocada" class="w-28 h-28 rounded-md hover:scale-110 hover:-rotate-2 duration-300">
-                <div>
-                    <p class="font-bold">Cocada de Fita</p>
-                    <p class="text-sm">Ingredientes: Coco laminado, açúcar e água de coco</p>
-                    <p class="text-sm">Sabores: Branca, morena, mesclada, leite condensado, maracujá e abacaxi</p>
-                    <div class="flex items-center gap-2 justify-start mt-3">
-                        <p class="font-bold text-lg">R$14.00</p>
-                        <button class="bg-gray-900 px-5 rounded add-to-cart-btn" data-name="Cocada de Fita" data-price="14.00">
-                            <i class="fa fa-cart-plus text-lg text-white"></i>
-                        </button>
+        <section class="wrap hero">
+            <div class="hero-text">
+                <h1>Doces de coco artesanais em Atibaia</h1>
+                <p>Escolha no cardápio, monte o carrinho e mande o pedido pelo WhatsApp.</p>
+            </div>
+
+            <nav class="strips" aria-label="Partes do cardápio">
+                <a class="strip" href="#cocadas">
+                    <span class="strip-photo"><img src="Imagens/site/fita-cocadas.webp" alt="" width="320" height="800"></span>
+                    <span class="strip-name">Cocadas</span>
+                </a>
+                <a class="strip" href="#doces">
+                    <span class="strip-photo"><img src="Imagens/site/fita-doces.webp" alt="" width="320" height="800"></span>
+                    <span class="strip-name">Doces</span>
+                </a>
+                <a class="strip" href="#festa">
+                    <span class="strip-photo"><img src="Imagens/site/fita-festa.webp" alt="" width="320" height="800"></span>
+                    <span class="strip-name">Festa</span>
+                </a>
+                <a class="strip" href="#gelados">
+                    <span class="strip-photo"><img src="Imagens/site/fita-geladao.webp" alt="" width="320" height="800"></span>
+                    <span class="strip-name">Gelados</span>
+                </a>
+            </nav>
+
+            <ul class="hero-info">
+                <li>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+                    <div>
+                        <!--HORÁRIO: para mudar, troque os dois datetime abaixo. O aviso de aberto ou fechado, o rodapé e o bloqueio do pedido acompanham sozinhos.-->
+                        <p id="store-hours">Segunda a domingo, das <time datetime="08:00">8h</time> às <time datetime="20:00">20h</time></p>
+                        <p class="closed-note" id="closed-note" hidden></p>
+                    </div>
+                </li>
+                <li>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+                    <a class="link" id="store-address" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Teresa+Nogueira+Barbosa%2C+134%2C+Atibaia+-+SP" target="_blank" rel="noopener">Rua Teresa Nogueira Barbosa, 134, <span class="whitespace-nowrap">Atibaia - SP</span></a>
+                </li>
+            </ul>
+        </section>
+
+<!--Fim Abertura-->
+
+<!--Menu Items
+
+    PREÇO: mude só o texto do preço (R$ 14,00). O carrinho e o pedido usam esse mesmo valor.
+    DOCE NOVO: copie um <article class="product"> inteiro e troque o id, a foto e os textos.
+    SABOR: cada <li> é um sabor. As cores --c1 e --c2 pintam a amostra ao lado do nome.
+-->
+
+        <div id="menu" tabindex="-1">
+            <section class="wrap menu-section" id="cocadas" aria-labelledby="cocadas-title">
+                <h2 id="cocadas-title">Cocadas</h2>
+
+                <article class="feature" id="cocada-de-fita" data-product>
+                    <img class="feature-photo" src="Imagens/site/cocada-de-fita.webp" alt="Seis cocadas de fita vistas de cima, em tons de branco, caramelo e amarelo" width="720" height="540" decoding="async">
+                    <div>
+                        <div class="feature-head">
+                            <h3>Cocada de Fita</h3>
+                            <p class="price">R$ 14,00</p>
+                        </div>
+                        <p class="ingredients">Coco laminado, açúcar e água de coco</p>
+                        <p class="flavors-label">Escolha os sabores</p>
+                        <ul class="flavors flavors-block">
+                            <li style="--c1:#F6F1E7">Branca</li>
+                            <li style="--c1:#8B4A1F">Morena</li>
+                            <li style="--c1:#F6F1E7;--c2:#8B4A1F">Mesclada</li>
+                            <li style="--c1:#EBD3A0">Leite condensado</li>
+                            <li style="--c1:#F0C419">Maracujá</li>
+                            <li style="--c1:#F7E38F">Abacaxi</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <div class="products">
+                    <article class="product" id="sortida" data-product>
+                        <img class="product-photo" src="Imagens/site/sortida.webp" alt="Bandejas com cocadas de vários sabores e o selo Cocada da Cris" width="400" height="400" loading="lazy" decoding="async">
+                        <h3>Sortida</h3>
+                        <p class="ingredients">Kit com 6 cocadas de sabores diferentes</p>
+                        <p class="price">R$ 34,00</p>
+                    </article>
+                    <article class="product" id="cocada-cremosa" data-product>
+                        <img class="product-photo" src="Imagens/site/cocada-cremosa.webp" alt="Cocada cremosa em pedaço, embalada" width="400" height="400" loading="lazy" decoding="async">
+                        <h3>Cocada Cremosa</h3>
+                        <p class="ingredients">Coco ralado, leite condensado e açúcar</p>
+                        <p class="price">R$ 8,00</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="wrap menu-section" id="doces" aria-labelledby="doces-title">
+                <h2 id="doces-title">Balas e doces</h2>
+
+                <div class="products">
+                    <article class="product" id="bala-baiana" data-product>
+                        <img class="product-photo" src="Imagens/site/bala-baiana.webp" alt="Balas baianas douradas embrulhadas uma a uma" width="400" height="400" loading="lazy" decoding="async">
+                        <h3>Bala Baiana</h3>
+                        <p class="ingredients">Coco ralado, leite condensado, açúcar e gema de ovo</p>
+                        <p class="price">R$ 20,00</p>
+                    </article>
+                    <article class="product" id="quebra-queixo" data-product>
+                        <img class="product-photo" src="Imagens/site/quebra-queixo.webp" alt="Pote de quebra queixo com lascas de coco caramelizadas" width="400" height="400" loading="lazy" decoding="async">
+                        <h3>Quebra Queixo</h3>
+                        <p class="ingredients">Coco laminado, coco em pedaços, açúcar e limão</p>
+                        <p class="price">R$ 14,00</p>
+                    </article>
+                    <article class="product" id="coquinho-acucarado" data-product>
+                        <img class="product-photo" src="Imagens/site/coquinho-acucarado.webp" alt="Pedaços de coco cobertos de açúcar" width="400" height="400" loading="lazy" decoding="async">
+                        <h3>Coquinho Açucarado</h3>
+                        <p class="ingredients">Coco em pedaços e açúcar</p>
+                        <p class="price">R$ 14,00</p>
+                    </article>
+                    <article class="product" id="bala-de-coco" data-product>
+                        <img class="product-photo" src="Imagens/site/bala-de-coco.webp" alt="Potes com balas de coco brancas" width="400" height="400" loading="lazy" decoding="async">
+                        <h3>Bala de Coco</h3>
+                        <p class="ingredients">Coco ralado, leite de coco, água e açúcar de confeiteiro</p>
+                        <p class="price">R$ 20,00</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="menu-section menu-band" id="festa" aria-labelledby="festa-title">
+                <div class="wrap">
+                    <h2 id="festa-title">Caixas para festa</h2>
+
+                    <div class="feature">
+                        <img class="feature-photo" src="Imagens/site/caixa-festa.webp" alt="Caixa cheia de balas baianas em forminhas" width="1120" height="840" loading="lazy" decoding="async">
+                        <div>
+                            <p class="ingredients">Bala baiana em caixas de 100 ou 50 unidades. A divisão dos sabores a gente combina no WhatsApp.</p>
+
+                            <fieldset class="choices" id="party-flavors">
+                                <legend>Marque os sabores que você quer</legend>
+                                <label class="choice" style="--c1:#E0A32E"><input type="checkbox" value="Tradicional">Tradicional</label>
+                                <label class="choice" style="--c1:#B98A5A"><input type="checkbox" value="Nozes">Nozes</label>
+                                <label class="choice" style="--c1:#EE9B3A"><input type="checkbox" value="Damasco">Damasco</label>
+                                <label class="choice" style="--c1:#5B3420"><input type="checkbox" value="Chocolate">Chocolate</label>
+                                <label class="choice" style="--c1:#F0C419"><input type="checkbox" value="Maracujá">Maracujá</label>
+                            </fieldset>
+                            <p class="hint">Quer outro sabor? Escreva nas observações do carrinho.</p>
+
+                            <article class="box" id="bala-festa-100" data-product data-mix>
+                                <h3>Bala Festa 100</h3>
+                                <p class="ingredients">100 unidades</p>
+                                <p class="price">R$ 190,00</p>
+                            </article>
+                            <article class="box" id="bala-festa-50" data-product data-mix>
+                                <h3>Bala Festa 50</h3>
+                                <p class="ingredients">50 unidades</p>
+                                <p class="price">R$ 95,00</p>
+                            </article>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="flex gap-2">
-                <img src="Imagens/Bala_Baiana.jpg" alt="Bala Baiana" class="w-28 h-28 rounded-md hover:scale-110 hover:-rotate-2 duration-300">
-                <div>
-                    <p class="font-bold">Bala Baiana</p>
-                    <p class="text-sm">Ingredientes: Coco ralado, leite condensado, açúcar e gema de ovo</p>
-                    <div class="flex items-center gap-2 justify-start mt-3">
-                        <p class="font-bold text-lg">R$20.00</p>
-                        <button class="bg-gray-900 px-5 rounded add-to-cart-btn" data-name="Bala Baiana" data-price="20.00">
-                            <i class="fa fa-cart-plus text-lg text-white"></i>
-                        </button>
+            </section>
+
+            <section class="wrap menu-section" id="gelados" aria-labelledby="gelados-title">
+                <h2 id="gelados-title">Gelados</h2>
+
+                <article class="feature" id="geladao-gourmet" data-product>
+                    <img class="feature-photo" src="Imagens/site/geladao.webp" alt="Geladões de chocolate, morango, creme e maracujá lado a lado" width="1120" height="840" loading="lazy" decoding="async">
+                    <div>
+                        <div class="feature-head">
+                            <h3>Geladão Gourmet</h3>
+                            <p class="price">R$ 8,00</p>
+                        </div>
+                        <p class="ingredients">Leite, leite condensado, creme de leite e estabilizante</p>
+                        <p class="flavors-label">Escolha os sabores</p>
+                        <ul class="flavors flavors-tube">
+                            <li style="--c1:#F8EBC8;--c2:#5A3320">Ninho com Nutella</li>
+                            <li style="--c1:#9A6A54;--c2:#4A2718">Chocolate com Nutella</li>
+                            <li style="--c1:#F3C63A">Maracujá</li>
+                            <li style="--c1:#F1F0B4">Limão siciliano</li>
+                            <li style="--c1:#FBFAF5">Coco</li>
+                            <li style="--c1:#EDB7C2;--c2:#C2355A">Morango</li>
+                        </ul>
                     </div>
-                </div>
-            </div>
-            <div class="flex gap-2">
-                <img src="Imagens/Quebra_Queixo.jpg" alt="Quebra Queixo" class="w-28 h-28 rounded-md hover:scale-110 hover:-rotate-2 duration-300">
-                <div>
-                    <p class="font-bold">Quebra Queixo</p>
-                    <p class="text-sm">Ingredientes: Coco laminado, coco em pedaços, açúcar e limão</p>
-                    <div class="flex items-center gap-2 justify-start mt-3">
-                        <p class="font-bold text-lg">R$14.00</p>
-                        <button class="bg-gray-900 px-5 rounded add-to-cart-btn" data-name="Quebra Queixo" data-price="14.00">
-                            <i class="fa fa-cart-plus text-lg text-white"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-2">
-                <img src="Imagens/Coquinho.jpg" alt="Coquinho" class="w-28 h-28 rounded-md hover:scale-110 hover:-rotate-2 duration-300">
-                <div>
-                    <p class="font-bold">Coquinho Açucarado</p>
-                    <p class="text-sm">Ingredientes: Coco em pedaços e açúcar</p>
-                    <div class="flex items-center gap-2 justify-start mt-3">
-                        <p class="font-bold text-lg">R$14.00</p>
-                        <button class="bg-gray-900 px-5 rounded add-to-cart-btn" data-name="Coquinho Açucarado" data-price="14.00">
-                            <i class="fa fa-cart-plus text-lg text-white"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-2">
-                <img src="Imagens/Sortidas.jpg" alt="Sortida" class="w-28 h-28 rounded-md hover:scale-110 hover:-rotate-2 duration-300">
-                <div>
-                    <p class="font-bold">Sortida</p>
-                    <p class="text-sm">Kit com 6 cocadas de sabores diferentes</p>
-                    <div class="flex items-center gap-2 justify-start mt-3">
-                        <p class="font-bold text-lg">R$34.00</p>
-                        <button class="bg-gray-900 px-5 rounded add-to-cart-btn" data-name="Sortida" data-price="34.00">
-                            <i class="fa fa-cart-plus text-lg text-white"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-2">
-                <img src="Imagens/Encomendas.jpg" alt="Encomendas" class="w-28 h-28 rounded-md hover:scale-110 hover:-rotate-2 duration-300">
-                <div>
-                    <p class="font-bold">Bala Festa 100</p>
-                    <p class="text-sm">100 Unidades de bala baiana</p>
-                    <p class="text-sm">Sabores: Tradicional, nozes, damasco, chocolate, maracujá, entre outros</p>
-                    <div class="flex items-center gap-2 justify-start mt-3">
-                        <p class="font-bold text-lg">R$190.00</p>
-                        <button class="bg-gray-900 px-5 rounded add-to-cart-btn" data-name="Bala Festa 100" data-price="190.00">
-                            <i class="fa fa-cart-plus text-lg text-white"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-2">
-                <img src="Imagens/Encomendas.jpg" alt="Doce de Batata" class="w-28 h-28 rounded-md hover:scale-110 hover:-rotate-2 duration-300">
-                <div>
-                    <p class="font-bold">Bala Festa 50</p>
-                    <p class="text-sm">50 Unidades de bala baiana</p>
-                    <p class="text-sm">Sabores: Tradicional, nozes, damasco, chocolate, maracujá, entre outros</p>
-                    <div class="flex items-center gap-2 justify-start mt-3">
-                        <p class="font-bold text-lg">R$95.00</p>
-                        <button class="bg-gray-900 px-5 rounded add-to-cart-btn" data-name="Bala Festa 50" data-price="95.00">
-                            <i class="fa fa-cart-plus text-lg text-white"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-2">
-                <img src="Imagens/Bala_de_coco.jpeg" alt="Bala de Coco" class="w-28 h-28 rounded-md hover:scale-110 hover:-rotate-2 duration-300">
-                <div>
-                    <p class="font-bold">Bala de Coco</p>
-                    <p class="text-sm">Ingredientes: Coco ralado, leite de coco, água e açúcar de confeiteiro</p>
-                    <div class="flex items-center gap-2 justify-start mt-3">
-                        <p class="font-bold text-lg">R$20.00</p>
-                        <button class="bg-gray-900 px-5 rounded add-to-cart-btn" data-name="Bala de Coco" data-price="20.00">
-                            <i class="fa fa-cart-plus text-lg text-white"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-2">
-                <img src="Imagens/Cocada_Cremosa.jpg" alt="Cocada Cremosa" class="w-28 h-28 rounded-md hover:scale-110 hover:-rotate-2 duration-300">
-                <div>
-                    <p class="font-bold">Cocada Cremosa</p>
-                    <p class="text-sm">Ingredientes: Coco ralado, leite condensado e açúcar</p>
-                    <div class="flex items-center gap-2 justify-start mt-3">
-                        <p class="font-bold text-lg">R$8.00</p>
-                        <button class="bg-gray-900 px-5 rounded add-to-cart-btn" data-name="Cocada Cremosa" data-price="8.00">
-                            <i class="fa fa-cart-plus text-lg text-white"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-2">
-                <img src="Imagens/Geladão.jpg" alt="Geladão" class="w-28 h-28 rounded-md hover:scale-110 hover:-rotate-2 duration-300">
-                <div>
-                    <p class="font-bold">Geladão Gourmet</p>
-                    <p class="text-sm">Ingredientes: Leite, leite condensado, creme de leite e estabilizande</p>
-                    <p class="text-sm">Sabores: Ninho com nutella, Chocolate com nutella, maracujá, limão siciliano, coco e morango</p>
-                    <div class="flex items-center gap-2 justify-start mt-3">
-                        <p class="font-bold text-lg">R$8.00</p>
-                        <button class="bg-gray-900 px-5 rounded add-to-cart-btn" data-name="Geladão Gourmet" data-price="8.00">
-                            <i class="fa fa-cart-plus text-lg text-white"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </div>
+                </article>
+            </section>
+        </div>
 
 <!--Fim Menu Items-->
 
-<!--Modal-->
-
-    <div class="bg-black/60 w-full h-full fixed top-0 left-0 z-[99] items-center justify-center hidden" id="cart-modal">
-        <div class="bg-white p-5 rounded-md min-w-[90%] md:min-w-[600px]">
-            <h2 class="text-center font-bold text-2xl mb-2">Meu Carrinho</h2>
-            <div id="cart-items" class="flex justify-between mb-2 flex-col"></div>
-            <p class="font-bold">Total: <span id="cart-total">0.00</span></p>
-            <p class="font-bold mt-4">Forma de Pagamento:</p>
-            <input type="text" placeholder="Digite a forma de pagamento do seu pedido..." id="pagament" class="w-full border-2 p-1 rounded my-1">
-            <p class="text-red-500 hidden" id="pagament-warn">Digite sua forma de pagamento!</p>
-            <div class="flex items-center justify-between mt-5 w-full">
-                <button id="close-modal-btn">Fechar</button>
-                <button id="checkout-btn" class="bg-green-500 text-white px-4 py-1 rounded">Finalizar pedido</button>
-            </div>
-        </div>
-    </div>
-
-<!--Fim Modal-->
+        <noscript>
+            <p class="wrap pb-12">Para montar o carrinho, ative o JavaScript do navegador. Você também pode pedir direto pelo <a class="link" href="https://wa.me/5511974306070">WhatsApp (11) 97430-6070</a>.</p>
+        </noscript>
+    </main>
 
 <!--Footer-->
 
-    <footer class="w-full bg-red-500 py-3 fixed bottom-0 z-40 flex items-center justify-center">
-        <button class="flex items-center gap-2 text-white font-bold" id="cart-btn">
-            (<span id="cart-count">0</span>)
-                Carrinho
-                <i class="fa fa-cart-plus text-lg text-white"></i>
-        </button>
+    <footer class="footer">
+        <img class="footer-photo" src="Imagens/site/feira.webp" alt="" width="1200" height="675" loading="lazy" decoding="async">
+        <div class="wrap footer-content">
+            <h2>Estamos na feira noturna de quarta e sexta!</h2>
+            <ul class="footer-info">
+                <li>
+                    <svg class="icon icon-fill" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                    <a class="link" id="store-phone" href="https://wa.me/5511974306070" target="_blank" rel="noopener">WhatsApp (11) 97430-6070</a>
+                </li>
+                <li>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+                    <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Teresa+Nogueira+Barbosa%2C+134%2C+Atibaia+-+SP" target="_blank" rel="noopener">Rua Teresa Nogueira Barbosa, 134, <span class="whitespace-nowrap">Atibaia - SP</span></a>
+                </li>
+                <li>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+                    <span id="footer-hours"></span>
+                </li>
+            </ul>
+        </div>
     </footer>
 
 <!--Fim Footer-->
 
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-    <script src="JS/script.js"></script>
+<!--Barra do carrinho-->
+
+    <div class="cart-bar" id="cart-bar">
+        <button type="button" class="cart-btn" id="cart-btn">
+            <span id="cart-count">0 itens</span>
+            <span>Ver carrinho</span>
+            <span id="cart-bar-total">R$ 0,00</span>
+        </button>
+    </div>
+
+<!--Modal-->
+
+    <dialog class="cart-modal" id="cart-modal" aria-labelledby="cart-title">
+        <div class="cart-top">
+            <h2 id="cart-title" tabindex="-1">Meu carrinho</h2>
+            <button type="button" class="close-btn" id="close-modal-btn" aria-label="Fechar carrinho">
+                <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+            </button>
+        </div>
+
+        <div class="cart-view" data-view="cart">
+            <div class="cart-scroll">
+                <ul id="cart-items"></ul>
+
+                <fieldset class="choices" id="payment">
+                    <legend>Forma de pagamento</legend>
+                    <label class="choice"><input type="radio" name="payment" value="Pix" aria-describedby="payment-warn">Pix</label>
+                    <label class="choice"><input type="radio" name="payment" value="Dinheiro" aria-describedby="payment-warn">Dinheiro</label>
+                    <label class="choice"><input type="radio" name="payment" value="A combinar" aria-describedby="payment-warn">A combinar</label>
+                </fieldset>
+                <p class="warn" id="payment-warn" hidden>Escolha a forma de pagamento para enviar o pedido.</p>
+
+                <div class="field" id="change-field" hidden>
+                    <label for="change">Troco para quanto? (opcional)</label>
+                    <input type="text" id="change" inputmode="decimal" autocomplete="off" maxlength="20">
+                </div>
+
+                <div class="field">
+                    <label for="notes">Observações (opcional)</label>
+                    <textarea id="notes" rows="2" maxlength="300"></textarea>
+                </div>
+            </div>
+
+            <div class="cart-bottom">
+                <p class="cart-total"><span>Total</span><span id="cart-total">R$ 0,00</span></p>
+                <p class="closed-warn" id="closed-warn" hidden></p>
+                <a class="checkout-btn" id="checkout-btn" href="https://wa.me/5511974306070" target="_blank" rel="noopener">
+                    <svg class="icon icon-fill" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                    <span id="checkout-label">Enviar pedido pelo WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="cart-view cart-message" data-view="empty" hidden>
+            <p class="cart-message-title">Seu carrinho está vazio</p>
+            <p>Toque no + de um doce para ele aparecer aqui.</p>
+            <button type="button" class="plain-btn" data-close>Voltar ao cardápio</button>
+        </div>
+
+        <div class="cart-view cart-message" data-view="sent" hidden>
+            <p class="cart-message-title">Falta tocar em enviar no WhatsApp</p>
+            <p>O pedido já está escrito na conversa. Ele só chega para a Cris depois que você enviar a mensagem por lá.</p>
+            <button type="button" class="plain-btn" id="clear-cart-btn">Já enviei, esvaziar carrinho</button>
+            <a class="text-btn" id="resend-btn" href="https://wa.me/5511974306070" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+            <button type="button" class="text-btn" id="back-to-cart-btn">Voltar ao carrinho</button>
+        </div>
+    </dialog>
+
+<!--Fim Modal-->
+
+    <p class="sr-only" id="announcer" role="status"></p>
 </body>
 </html>

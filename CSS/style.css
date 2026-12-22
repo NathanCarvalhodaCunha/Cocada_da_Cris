@@ -2,6 +2,768 @@
 @tailwind components;
 @tailwind utilities;
 
-body{
-    background-color: #F6F7F8;
+/* Arial com as medidas da Poppins: segura o lugar do texto até a fonte chegar, sem a página pular */
+@font-face{
+    font-family: "Poppins Reserva";
+    src: local("Arial"), local("Roboto");
+    size-adjust: 112.16%;
+    ascent-override: 93.62%;
+    descent-override: 31.21%;
+    line-gap-override: 8.92%;
+}
+
+@layer base {
+    html{
+        -webkit-tap-highlight-color: transparent;
+        -webkit-text-size-adjust: 100%;
+        scroll-padding-top: 1rem;
+        scrollbar-gutter: stable;
+    }
+
+    /* A página não rola por trás do carrinho aberto */
+    html:has(dialog[open]){
+        overflow: hidden;
+    }
+
+    body{
+        @apply bg-white font-sans text-base text-casca antialiased;
+    }
+
+    h1, h2, h3{
+        @apply font-marca font-bold;
+        text-wrap: balance;
+    }
+
+    /* 16px no mínimo: abaixo disso o iPhone dá zoom na página ao tocar no campo */
+    input, textarea{
+        font-size: 1rem;
+    }
+
+    button, a, label{
+        touch-action: manipulation;
+    }
+
+    button{
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    :focus-visible{
+        outline: 3px solid theme("colors.tijolo.DEFAULT");
+        outline-offset: 3px;
+    }
+
+    [tabindex="-1"]:focus{
+        outline: none;
+    }
+
+    [hidden]{
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: no-preference){
+        html{
+            scroll-behavior: smooth;
+        }
+    }
+}
+
+@layer components {
+
+    /* Peças gerais */
+
+    /* O max() afasta o conteúdo do recorte da câmera quando o celular está deitado */
+    .wrap{
+        --lado: 1.25rem;
+        @apply mx-auto w-full max-w-[72rem];
+        padding-left: max(var(--lado), env(safe-area-inset-left, 0px));
+        padding-right: max(var(--lado), env(safe-area-inset-right, 0px));
+    }
+
+    @media (min-width: 768px){
+        .wrap{
+            --lado: 2rem;
+        }
+    }
+
+    .icon{
+        @apply h-5 w-5 flex-none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .icon-fill{
+        fill: currentColor;
+        stroke: none;
+    }
+
+    .link{
+        @apply underline underline-offset-4;
+        text-decoration-color: theme("colors.tijolo.DEFAULT");
+        text-decoration-thickness: 1px;
+        transition: text-decoration-thickness .15s;
+    }
+
+    .skip-link{
+        @apply fixed left-4 top-4 z-50 -translate-y-24 rounded-full bg-tijolo px-5 py-3 font-semibold text-white;
+    }
+
+    .skip-link:focus{
+        @apply translate-y-0;
+    }
+
+    /* Aberto ou fechado */
+
+    .store-status{
+        @apply flex items-center gap-2 text-right font-marca text-sm font-semibold md:text-base;
+    }
+
+    .store-status::before{
+        @apply h-2.5 w-2.5 flex-none rounded-full bg-folha;
+        content: "";
+    }
+
+    .is-closed .store-status::before{
+        @apply bg-tijolo;
+    }
+
+    .closed-note{
+        @apply mt-1 text-casca-clara;
+    }
+
+    /* Abertura */
+
+    .hero{
+        @apply grid gap-6 pb-6 pt-4 md:pb-14 md:pt-8;
+        grid-template-areas: "text" "strips" "info";
+    }
+
+    .hero-text{
+        grid-area: text;
+    }
+
+    .hero h1{
+        font-size: clamp(2rem, 1.35rem + 3.1vw, 3.75rem);
+        line-height: 1.08;
+        letter-spacing: -.025em;
+    }
+
+    .hero-text p{
+        @apply mt-3 max-w-[34ch] text-[1.0625rem] leading-relaxed text-casca-clara md:mt-5 md:text-xl md:leading-relaxed;
+    }
+
+    .hero-info{
+        @apply grid gap-3 self-end;
+        grid-area: info;
+    }
+
+    .hero-info li, .footer-info li{
+        @apply flex gap-3 leading-relaxed;
+    }
+
+    .hero-info .icon, .footer-info .icon{
+        @apply mt-[.1875rem];
+    }
+
+    .hero-info .icon{
+        @apply text-tijolo;
+    }
+
+    /* 44px de área de toque sem mudar o desenho da lista */
+    .hero-info .link, .footer-info .link{
+        @apply -my-[.5625rem] py-[.5625rem];
+    }
+
+    /* Fitas: fotos de perto que levam a cada parte do cardápio. Elas esticam até a altura do texto ao lado */
+
+    .strips{
+        @apply grid grid-cols-4 gap-2.5 md:gap-4;
+        grid-area: strips;
+    }
+
+    .strip{
+        @apply flex flex-col items-center rounded-[2.75rem] font-marca text-sm font-semibold md:rounded-[4.5rem] md:text-base;
+    }
+
+    .strip-photo{
+        @apply relative w-full flex-[1_0_auto] overflow-hidden rounded-full bg-polpa-forte;
+        aspect-ratio: 2 / 5;
+    }
+
+    .strip-photo img{
+        @apply absolute inset-0 h-full w-full object-cover;
+    }
+
+    .strip-name{
+        @apply py-2.5;
+        background: linear-gradient(currentColor, currentColor) 50% calc(100% - .5rem) / 0 2px no-repeat;
+        transition: background-size .2s ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine){
+        .link:hover{
+            text-decoration-thickness: 2px;
+        }
+
+        .strip-photo img{
+            transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .strip:hover img{
+            transform: scale(1.04);
+        }
+
+        .strip:hover .strip-name{
+            background-size: 100% 2px;
+        }
+    }
+
+    @media (min-width: 768px){
+        .hero{
+            grid-template-areas: "text strips" "info strips";
+            grid-template-columns: 5fr 6fr;
+            grid-template-rows: auto 1fr;
+            column-gap: clamp(2rem, 5vw, 4.5rem);
+        }
+
+        .strip-photo{
+            aspect-ratio: 1 / 3;
+        }
+    }
+
+    /* Cardápio */
+
+    .menu-section{
+        @apply pb-4 pt-9 md:pb-8 md:pt-14;
+    }
+
+    .menu-band{
+        @apply my-8 bg-polpa pb-9 md:my-14 md:pb-14;
+    }
+
+    .menu-section h2{
+        @apply mb-5 text-[1.75rem] leading-tight tracking-tight md:mb-8 md:text-4xl;
+    }
+
+    .menu-section h3{
+        @apply text-[1.0625rem] font-semibold leading-snug lg:text-xl;
+    }
+
+    .price{
+        @apply whitespace-nowrap font-marca text-[1.0625rem] font-semibold tabular-nums lg:text-xl;
+    }
+
+    .ingredients{
+        @apply leading-normal text-casca-clara;
+    }
+
+    /* Doce com foto grande e sabores */
+
+    .feature{
+        @apply grid gap-5 md:grid-cols-2 md:gap-8 lg:gap-12;
+    }
+
+    .feature-photo{
+        @apply h-auto w-full rounded-3xl object-cover;
+        aspect-ratio: 4 / 3;
+    }
+
+    .feature-head{
+        @apply flex items-baseline justify-between gap-4;
+    }
+
+    .feature .feature-head h3, .feature .feature-head .price{
+        @apply text-[1.375rem] lg:text-[1.75rem];
+    }
+
+    .feature-head + .ingredients{
+        @apply mt-1;
+    }
+
+    .flavors-label, .choices legend{
+        @apply font-semibold;
+    }
+
+    .flavors-label{
+        @apply mb-2 mt-5;
+    }
+
+    .flavors li{
+        @apply flex min-h-[3.125rem] items-center gap-3 border-t border-polpa-forte;
+    }
+
+    .flavors .stepper{
+        @apply ml-auto;
+    }
+
+    /* Amostra de cor: bloco para cocada, tubo para geladão, bolinha para bala */
+    .flavors li::before, .choice[style]::before{
+        @apply h-4 w-4 flex-none rounded-full;
+        content: "";
+        background: linear-gradient(100deg, var(--c1) 50%, var(--c2, var(--c1)) 50%);
+        box-shadow: inset 0 0 0 1px rgb(46 29 27 / .24);
+    }
+
+    .flavors-block li::before{
+        @apply h-[1.125rem] w-7 rounded-md;
+    }
+
+    .flavors-tube li::before{
+        @apply h-3.5 w-8;
+    }
+
+    /* Doce simples */
+
+    .products{
+        @apply md:grid md:grid-cols-2 md:gap-x-8 lg:gap-x-12;
+    }
+
+    .feature + .products{
+        @apply mt-7 md:mt-12;
+    }
+
+    /* Abaixo de 360px a foto encolhe para o preço e os botões de quantidade caberem na mesma linha */
+    .product{
+        --foto: min(6.75rem, 100vw - 15.5rem);
+        @apply grid gap-x-3 border-t border-polpa-forte py-4 min-[390px]:gap-x-4 md:py-6 lg:gap-x-6;
+        grid-template-areas: "photo name name" "photo text text" "photo price action";
+        grid-template-columns: var(--foto) minmax(0, 1fr) auto;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .product-photo{
+        @apply rounded-3xl object-cover;
+        grid-area: photo;
+        width: var(--foto);
+        height: var(--foto);
+    }
+
+    .product h3{
+        grid-area: name;
+    }
+
+    .product .ingredients{
+        @apply pb-1 pt-0.5;
+        grid-area: text;
+    }
+
+    .product .price{
+        @apply self-center;
+        grid-area: price;
+    }
+
+    .product .stepper{
+        grid-area: action;
+    }
+
+    @media (min-width: 1024px){
+        .product{
+            --foto: 9.5rem;
+        }
+    }
+
+    /* Caixas para festa */
+
+    .choices{
+        @apply mt-5 flex flex-wrap gap-2;
+    }
+
+    .choices legend{
+        @apply mb-2.5;
+    }
+
+    .choice{
+        @apply relative flex min-h-[2.75rem] cursor-pointer items-center gap-2 rounded-full border border-casca/25 bg-white px-4 font-medium;
+        transition: border-color .15s, box-shadow .15s;
+    }
+
+    .choice input{
+        @apply sr-only;
+    }
+
+    .choice:has(:checked){
+        border-color: theme("colors.tijolo.DEFAULT");
+        box-shadow: inset 0 0 0 1px theme("colors.tijolo.DEFAULT");
+        color: theme("colors.tijolo.escuro");
+    }
+
+    .choice:has(:focus-visible){
+        outline: 3px solid theme("colors.tijolo.DEFAULT");
+        outline-offset: 2px;
+    }
+
+    .hint{
+        @apply mb-5 mt-3 text-casca-clara;
+    }
+
+    .box{
+        @apply grid items-center gap-x-4 border-t border-polpa-forte py-3.5;
+        grid-template-areas: "name action" "text action" "price action";
+        grid-template-columns: 1fr auto;
+    }
+
+    .box h3{
+        grid-area: name;
+    }
+
+    .box .ingredients{
+        grid-area: text;
+    }
+
+    .box .price{
+        @apply mt-1 lg:mt-0;
+        grid-area: price;
+    }
+
+    .box .stepper{
+        grid-area: action;
+    }
+
+    @media (min-width: 1024px){
+        .box{
+            grid-template-areas: "name price action" "text price action";
+            grid-template-columns: 1fr auto auto;
+        }
+    }
+
+    .menu-band .stepper:not(.is-active){
+        @apply bg-white;
+    }
+
+    /* Botões de mais e menos */
+
+    .stepper{
+        @apply inline-flex h-11 items-center rounded-full bg-polpa text-tijolo;
+        transition: background-color .16s ease-out, color .16s ease-out;
+    }
+
+    .stepper.is-active{
+        @apply bg-tijolo text-white;
+    }
+
+    .stepper-btn{
+        @apply grid h-11 w-11 place-items-center rounded-full;
+    }
+
+    .stepper-btn .icon{
+        stroke-width: 2.5;
+        transition: transform .12s ease-out;
+    }
+
+    .stepper-btn:active .icon{
+        transform: scale(.8);
+    }
+
+    .stepper-count{
+        @apply min-w-[1.375rem] text-center font-marca font-semibold tabular-nums;
+    }
+
+    .stepper:not(.is-active) .stepper-count{
+        @apply hidden;
+    }
+
+    @media (hover: hover) and (pointer: fine){
+        .stepper:not(.is-active):hover{
+            @apply bg-tijolo text-white;
+        }
+
+        .stepper.is-active .stepper-btn:hover{
+            @apply bg-tijolo-escuro text-white;
+        }
+
+        .choice:hover{
+            border-color: theme("colors.tijolo.DEFAULT");
+        }
+    }
+
+    /* Rodapé: a feira */
+
+    .footer{
+        @apply relative mt-10 overflow-hidden bg-casca text-white md:mt-16;
+    }
+
+    .footer-photo{
+        @apply absolute inset-0 h-full w-full object-cover;
+        object-position: 72% 60%;
+    }
+
+    .footer-content{
+        @apply relative pt-14 md:pt-24;
+        padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer h2{
+        @apply max-w-[16ch] text-[2rem] leading-tight tracking-tight md:text-5xl md:leading-[1.1];
+    }
+
+    .footer-info{
+        @apply mt-8 grid gap-5 md:mt-12 md:flex md:flex-wrap md:gap-x-12;
+    }
+
+    .footer .link{
+        text-decoration-color: currentColor;
+    }
+
+    .footer :focus-visible{
+        outline-color: #fff;
+    }
+
+    /* Barra do carrinho */
+
+    .cart-bar{
+        @apply pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pt-3;
+        padding-bottom: calc(.875rem + env(safe-area-inset-bottom, 0px));
+        transform: translateY(110%);
+        visibility: hidden;
+        transition: transform .26s cubic-bezier(.32, .72, 0, 1), visibility 0s .26s;
+    }
+
+    .cart-bar.is-visible{
+        transform: none;
+        visibility: visible;
+        transition: transform .26s cubic-bezier(.32, .72, 0, 1);
+    }
+
+    .cart-btn{
+        @apply pointer-events-auto mx-auto flex h-14 w-full max-w-[30rem] items-center justify-between gap-2 rounded-full bg-tijolo px-5 font-marca text-sm font-semibold tabular-nums text-white min-[360px]:px-6 min-[360px]:text-base;
+        box-shadow: 0 .75rem 1.75rem -.5rem rgb(46 29 27 / .6);
+        transition: background-color .16s ease-out, transform .12s ease-out;
+    }
+
+    .cart-btn:active, .checkout-btn:active, .plain-btn:active{
+        transform: scale(.98);
+    }
+
+    /* Carrinho */
+
+    .cart-top{
+        @apply flex flex-none items-center justify-between border-b border-polpa-forte py-2 pl-5 pr-2.5 md:pl-7;
+    }
+
+    .cart-top h2{
+        @apply text-xl;
+    }
+
+    .close-btn{
+        @apply grid h-11 w-11 place-items-center rounded-full;
+    }
+
+    .cart-view{
+        @apply flex min-h-0 flex-1 flex-col;
+    }
+
+    .cart-scroll{
+        @apply relative min-h-0 flex-1 overflow-y-auto px-5 pb-6 md:px-7;
+        overscroll-behavior: contain;
+    }
+
+    .cart-line{
+        @apply grid items-center gap-x-4 border-b border-polpa-forte py-3.5;
+        grid-template-columns: 1fr auto;
+    }
+
+    .cart-line-name, .cart-line-total{
+        @apply font-semibold leading-snug;
+    }
+
+    .cart-line-detail{
+        @apply mt-0.5 self-start leading-snug text-casca-clara;
+    }
+
+    .cart-line-detail::first-letter{
+        @apply uppercase;
+    }
+
+    .cart-line-total{
+        @apply text-right tabular-nums;
+    }
+
+    .cart-line .stepper{
+        @apply mt-1.5 justify-self-end;
+        grid-column: 2;
+    }
+
+    .cart-line .stepper.is-active{
+        @apply bg-polpa text-tijolo;
+    }
+
+    .warn{
+        @apply mt-2.5 font-medium text-tijolo;
+    }
+
+    .field{
+        @apply mt-5;
+    }
+
+    .field label{
+        @apply mb-2 block font-semibold;
+    }
+
+    .field input, .field textarea{
+        @apply block w-full rounded-2xl border border-casca/40 bg-white px-4 py-3;
+    }
+
+    .field textarea{
+        resize: vertical;
+    }
+
+    .cart-bottom{
+        @apply flex-none border-t border-polpa-forte px-5 pt-4 md:px-7;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .cart-total{
+        @apply mb-3.5 flex items-baseline justify-between font-marca text-xl font-semibold tabular-nums;
+    }
+
+    .closed-warn{
+        @apply mb-3.5 rounded-2xl bg-polpa px-4 py-3 leading-snug;
+    }
+
+    .checkout-btn, .plain-btn{
+        @apply flex min-h-[3.5rem] w-full items-center justify-center gap-2.5 rounded-full px-6 text-center font-marca font-semibold text-white;
+        transition: background-color .16s ease-out, transform .12s ease-out;
+    }
+
+    .checkout-btn{
+        @apply bg-folha;
+    }
+
+    .checkout-btn[aria-disabled="true"]{
+        @apply cursor-not-allowed bg-polpa-forte text-casca;
+        transform: none;
+    }
+
+    .plain-btn{
+        @apply bg-tijolo;
+    }
+
+    .text-btn{
+        @apply inline-flex min-h-[2.75rem] items-center justify-center font-semibold underline underline-offset-4;
+    }
+
+    .cart-message{
+        @apply items-center gap-3 px-7 pb-8 pt-10 text-center;
+        padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .cart-message-title{
+        @apply font-marca text-xl font-semibold leading-snug;
+    }
+
+    .cart-message p{
+        @apply max-w-[32ch];
+    }
+
+    .cart-message .plain-btn{
+        @apply mt-4;
+    }
+
+    @media (hover: hover) and (pointer: fine){
+        .cart-btn:hover, .plain-btn:hover{
+            @apply bg-tijolo-escuro;
+        }
+
+        .checkout-btn:not([aria-disabled="true"]):hover{
+            @apply bg-folha-escuro;
+        }
+
+        .close-btn:hover{
+            @apply bg-polpa;
+        }
+    }
+}
+
+/* Carrinho: gaveta que sobe no celular e entra pela direita em telas maiores */
+
+.cart-modal{
+    --fora: translateY(100%);
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 92vh;
+    max-height: 92dvh;
+    margin: 0;
+    padding: 0 env(safe-area-inset-right, 0px) 0 0;
+    overflow: hidden;
+    overflow: clip;
+    border: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: #fff;
+    color: inherit;
+}
+
+.cart-modal[open]{
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-modal::backdrop{
+    background: rgb(46 29 27 / .6);
+}
+
+@media (min-width: 768px){
+    .cart-modal{
+        --fora: translateX(100%);
+        inset: 0 0 0 auto;
+        width: 29rem;
+        height: 100%;
+        max-height: none;
+        border-radius: 1.5rem 0 0 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference){
+    .cart-modal{
+        transform: var(--fora);
+        transition: transform .28s cubic-bezier(.32, .72, 0, 1), overlay .28s allow-discrete, display .28s allow-discrete;
+    }
+
+    .cart-modal[open]{
+        transform: none;
+    }
+
+    .cart-modal::backdrop{
+        opacity: 0;
+        transition: opacity .28s ease-out, overlay .28s allow-discrete, display .28s allow-discrete;
+    }
+
+    .cart-modal[open]::backdrop{
+        opacity: 1;
+    }
+
+    @starting-style{
+        .cart-modal[open]{
+            transform: var(--fora);
+        }
+
+        .cart-modal[open]::backdrop{
+            opacity: 0;
+        }
+    }
+
+    /* As fitas descem uma vez, quando a página abre */
+    .strip-photo{
+        animation: fita .6s cubic-bezier(.22, 1, .36, 1) backwards;
+    }
+
+    .strip:nth-child(2) .strip-photo{ animation-delay: .07s; }
+    .strip:nth-child(3) .strip-photo{ animation-delay: .14s; }
+    .strip:nth-child(4) .strip-photo{ animation-delay: .21s; }
+
+    @keyframes fita{
+        from{ clip-path: inset(0 0 100% 0 round 999px); }
+        to{ clip-path: inset(0 0 0 0 round 999px); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    *, ::before, ::after, ::backdrop{
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
 }
