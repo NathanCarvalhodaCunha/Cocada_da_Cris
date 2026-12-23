@@ -24,6 +24,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://sistemacocadadacris.vercel.app" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
     <link rel="stylesheet" href="CSS/output.css">
     <script src="JS/script.js" defer></script>
@@ -100,9 +101,13 @@
 
 <!--Menu Items
 
-    PREÇO: mude só o texto do preço (R$ 14,00). O carrinho e o pedido usam esse mesmo valor.
+    Preço, nome, sabores, foto e o que está esgotado a Cris muda no sistema dela, e a página acompanha.
+    O que está escrito aqui aparece enquanto o sistema não responde, e vale para os doces que ele não conhece.
+
+    PREÇO: escreva assim: R$ 14,00. O carrinho e o pedido usam esse mesmo valor.
     DOCE NOVO: copie um <article class="product"> inteiro e troque o id, a foto e os textos.
     SABOR: cada <li> é um sabor. As cores --c1 e --c2 pintam a amostra ao lado do nome.
+    INGREDIENTES: o detalhe que a Cris escreve no sistema entra depois deles. Com data-detail, entra no lugar.
 -->
 
         <div id="menu" tabindex="-1">
@@ -133,7 +138,7 @@
                     <article class="product" id="sortida" data-product>
                         <img class="product-photo" src="Imagens/site/sortida.webp" alt="Bandejas com cocadas de vários sabores e o selo Cocada da Cris" width="400" height="400" loading="lazy" decoding="async">
                         <h3>Sortida</h3>
-                        <p class="ingredients">Kit com 6 cocadas de sabores diferentes</p>
+                        <p class="ingredients" data-detail>Kit com 6 cocadas de sabores diferentes</p>
                         <p class="price">R$ 34,00</p>
                     </article>
                     <article class="product" id="cocada-cremosa" data-product>
@@ -180,7 +185,7 @@
                 <div class="wrap">
                     <h2 id="festa-title">Caixas para festa</h2>
 
-                    <div class="feature">
+                    <div class="feature" id="party">
                         <img class="feature-photo" src="Imagens/site/caixa-festa.webp" alt="Caixa cheia de balas baianas em forminhas" width="1120" height="840" loading="lazy" decoding="async">
                         <div>
                             <p class="ingredients">Bala baiana em caixas de 100 ou 50 unidades. A divisão dos sabores a gente combina no WhatsApp.</p>
@@ -197,12 +202,12 @@
 
                             <article class="box" id="bala-festa-100" data-product data-mix>
                                 <h3>Bala Festa 100</h3>
-                                <p class="ingredients">100 unidades</p>
+                                <p class="ingredients" data-detail>100 unidades</p>
                                 <p class="price">R$ 190,00</p>
                             </article>
                             <article class="box" id="bala-festa-50" data-product data-mix>
                                 <h3>Bala Festa 50</h3>
-                                <p class="ingredients">50 unidades</p>
+                                <p class="ingredients" data-detail>50 unidades</p>
                                 <p class="price">R$ 95,00</p>
                             </article>
                         </div>
@@ -234,6 +239,16 @@
                 </article>
             </section>
         </div>
+
+        <!--Molde dos doces que a Cris cadastra no sistema e ainda não estão escritos aqui em cima-->
+        <template id="product-template">
+            <article class="product" data-product>
+                <img class="product-photo" alt="" width="400" height="400" loading="lazy" decoding="async">
+                <h3></h3>
+                <p class="ingredients"></p>
+                <p class="price"></p>
+            </article>
+        </template>
 
 <!--Fim Menu Items-->
 
@@ -287,9 +302,36 @@
             </button>
         </div>
 
+        <p class="cart-note" id="cart-note" hidden></p>
+
         <div class="cart-view" data-view="cart">
             <div class="cart-scroll">
                 <ul id="cart-items"></ul>
+
+                <div class="field">
+                    <label for="customer">Seu nome</label>
+                    <input type="text" id="customer" autocomplete="name" autocapitalize="words" enterkeyhint="done" maxlength="60" aria-describedby="customer-warn">
+                </div>
+                <p class="warn" id="customer-warn" hidden>Escreva o seu nome para a Cris saber de quem é o pedido.</p>
+
+                <fieldset class="choices" id="day">
+                    <legend>Para que dia?</legend>
+                    <label class="choice"><input type="radio" name="day" value="today" aria-describedby="day-warn">Hoje</label>
+                    <label class="choice"><input type="radio" name="day" value="tomorrow" aria-describedby="day-warn">Amanhã</label>
+                    <label class="choice"><input type="radio" name="day" value="other" aria-describedby="day-warn">Outro dia</label>
+                </fieldset>
+                <div class="field" id="date-field" hidden>
+                    <label for="date">Qual dia?</label>
+                    <input type="date" id="date" aria-describedby="day-warn">
+                </div>
+                <p class="warn" id="day-warn" hidden>Escolha o dia, de hoje em diante.</p>
+
+                <fieldset class="choices" id="delivery">
+                    <legend>Como você quer receber?</legend>
+                    <label class="choice"><input type="radio" name="delivery" value="retirada" aria-describedby="delivery-warn">Vou buscar</label>
+                    <label class="choice"><input type="radio" name="delivery" value="entrega" aria-describedby="delivery-warn">Entrega a combinar</label>
+                </fieldset>
+                <p class="warn" id="delivery-warn" hidden>Escolha se você vem buscar ou se quer combinar a entrega.</p>
 
                 <fieldset class="choices" id="payment">
                     <legend>Forma de pagamento</legend>
@@ -308,6 +350,8 @@
                     <label for="notes">Observações (opcional)</label>
                     <textarea id="notes" rows="2" maxlength="300"></textarea>
                 </div>
+
+                <p class="hint">Seu nome e o pedido ficam guardados no sistema da Cris, só para ela cuidar da encomenda.</p>
             </div>
 
             <div class="cart-bottom">
@@ -328,7 +372,7 @@
 
         <div class="cart-view cart-message" data-view="sent" hidden>
             <p class="cart-message-title">Falta tocar em enviar no WhatsApp</p>
-            <p>O pedido já está escrito na conversa. Ele só chega para a Cris depois que você enviar a mensagem por lá.</p>
+            <p>O pedido <strong id="order-number"></strong> já está escrito na conversa. A Cris só confirma depois que você enviar a mensagem por lá.</p>
             <button type="button" class="plain-btn" id="clear-cart-btn">Já enviei, esvaziar carrinho</button>
             <a class="text-btn" id="resend-btn" href="https://api.whatsapp.com/send?phone=5511974306070" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
             <button type="button" class="text-btn" id="back-to-cart-btn">Voltar ao carrinho</button>

@@ -186,7 +186,7 @@
     /* Fitas: fotos de perto que levam a cada parte do cardápio. Elas esticam até a altura do texto ao lado */
 
     .strips{
-        @apply grid grid-cols-4 gap-2.5 md:gap-4;
+        @apply grid auto-cols-fr grid-flow-col gap-2.5 md:gap-4;
         grid-area: strips;
     }
 
@@ -331,10 +331,6 @@
         @apply md:grid md:grid-cols-2 md:gap-x-8 lg:gap-x-12;
     }
 
-    .feature + .products{
-        @apply mt-7 md:mt-12;
-    }
-
     /* Abaixo de 360px a foto encolhe para o preço e os botões de quantidade caberem na mesma linha */
     .product{
         --foto: min(6.75rem, 100vw - 15.75rem);
@@ -369,6 +365,39 @@
         grid-area: action;
     }
 
+    .product .flavors-label, .product .flavors{
+        grid-column: 1 / -1;
+    }
+
+    .product .flavors-label{
+        @apply mt-4;
+    }
+
+    .feature + .products, .products + .products{
+        @apply mt-7 md:mt-12;
+    }
+
+    /* Esgotado: entra no lugar dos botões de quantidade */
+    .sold-out{
+        @apply inline-flex h-11 items-center whitespace-nowrap font-semibold text-casca-clara;
+    }
+
+    .product .sold-out, .box .sold-out{
+        grid-area: action;
+    }
+
+    .flavors .sold-out{
+        @apply ml-auto;
+    }
+
+    .feature-head ~ .stepper, .feature-head ~ .sold-out{
+        @apply mt-4;
+    }
+
+    .is-sold-out .feature-photo, .is-sold-out .product-photo{
+        opacity: .5;
+    }
+
     /* Celular dobrável ou página ampliada: os botões descem para baixo do preço */
     @media (max-width: 319.98px){
         .product{
@@ -378,7 +407,7 @@
             grid-template-rows: auto auto auto 1fr;
         }
 
-        .product .stepper{
+        .product .stepper, .product .sold-out{
             @apply mt-2 justify-self-start;
         }
 
@@ -416,6 +445,10 @@
         border-color: theme("colors.tijolo.DEFAULT");
         box-shadow: inset 0 0 0 1px theme("colors.tijolo.DEFAULT");
         color: theme("colors.tijolo.escuro");
+    }
+
+    .choice:has(:disabled){
+        @apply cursor-default border-dashed bg-transparent text-casca-clara;
     }
 
     .choice:has(:focus-visible){
@@ -502,7 +535,7 @@
             @apply bg-tijolo-escuro text-white;
         }
 
-        .choice:hover{
+        .choice:not(:has(:disabled)):hover{
             border-color: theme("colors.tijolo.DEFAULT");
         }
     }
@@ -638,6 +671,17 @@
         resize: vertical;
     }
 
+    /* No iPhone, o campo de data nasce com outra altura e o texto no meio */
+    .field input[type="date"]{
+        @apply min-h-[3.125rem] text-left;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    .field input::-webkit-date-and-time-value{
+        text-align: left;
+    }
+
     .cart-bottom{
         @apply flex-none border-t border-polpa-forte px-5 pt-4 md:px-7;
         padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
@@ -647,8 +691,20 @@
         @apply mb-3.5 flex items-baseline justify-between font-marca text-xl font-semibold tabular-nums;
     }
 
+    .closed-warn, .cart-note{
+        @apply rounded-2xl bg-polpa px-4 py-3 leading-snug;
+    }
+
     .closed-warn{
-        @apply mb-3.5 rounded-2xl bg-polpa px-4 py-3 leading-snug;
+        @apply mb-3.5;
+    }
+
+    .cart-note{
+        @apply mx-5 mt-4 flex-none whitespace-pre-line md:mx-7;
+    }
+
+    .cart-scroll .hint{
+        @apply mb-0 mt-4;
     }
 
     /* Celular deitado: total e botão lado a lado, para sobrar altura para a lista */
